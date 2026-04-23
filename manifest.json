@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Shabdh — Word Intelligence",
+  "version": "1.0.0",
+  "description": "Select any word for instant English definitions, synonyms, antonyms, and Hindi meaning — all in a beautiful floating panel.",
+
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "https://api.dictionaryapi.dev/*",
+    "https://api.mymemory.translated.net/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["styles.css"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "action": {
+    "default_title": "Shabdh Word Intelligence"
+  }
+}

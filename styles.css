@@ -1,0 +1,18 @@
+/*
+ * styles.css — Shabdh Word Intelligence
+ *
+ * Only the custom-element host shell is defined here.
+ * All popup/UI styles are scoped inside the Shadow DOM (injected via content.js)
+ * so they cannot conflict with any host page CSS.
+ */
+
+shabdh-root {
+  all: initial;
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;  /* transparent until popup is open */
+}
+
+shabdh-root.shabdh-open {
+  pointer-events: auto;
+}
